@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Hi, Stranger
 
 I'm a hobbyist who's in love with computer in general. From System architecture, passing by OS modding,
