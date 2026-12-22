@@ -19,5 +19,6 @@ I love it all, For me, the ideal language isn't clever, the ideal desktop isn't 
 - ![Cloudflare](https://img.shields.io/badge/cloudflare-%23000000.svg?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 ![Astro](https://img.shields.io/badge/astro-%23000000.svg?style=for-the-badge&logo=astro&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwind%20css-%23000000.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
 }
