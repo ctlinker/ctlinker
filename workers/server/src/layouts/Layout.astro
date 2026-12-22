@@ -33,6 +33,15 @@ const pathParts = activeFile.path.split("/");
       rel="stylesheet"
     />
     <ClientRouter />
+    <script is:inline>
+      const applyTheme = () => {
+        const saved = localStorage.getItem("ctlinker-theme");
+        if (saved === "light") document.documentElement.classList.remove("dark");
+        else if (saved === "dark") document.documentElement.classList.add("dark");
+      };
+      applyTheme();
+      document.addEventListener("astro:after-swap", applyTheme);
+    </script>
   </head>
   <body class="workspace-shell">
     <TopBar client:load transition:persist="topbar" />

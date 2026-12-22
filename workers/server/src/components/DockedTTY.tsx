@@ -17,18 +17,39 @@ interface LogLine {
 
 const COMMANDS = ["help", "ls", "cd", "cat", "open", "pwd", "grep", "theme", "clear"];
 
-export function DockedTTY({ entries, directories }: DockedTTYProps) {
-  const [open, setOpen] = useState(true);
-  const [cwd, setCwd] = useState("~");
-  const [input, setInput] = useState("");
-  const [history, setHistory] = useState<string[]>([]);
-  const [historyIdx, setHistoryIdx] = useState(-1);
-  const [logs, setLogs] = useState<LogLine[]>([
-    { id: 1, kind: "info", text: "// ctlinker/web v2.0 synced shell ready" },
-    { id: 2, kind: "info", text: "Type help, ls, or click any file in the left tree." },
-  ]);
+interface TtyStore {
+  open: boolean;
+  cwd: string;
+  history: string[];
+  logs: LogLine[];
+  nextId: number;
+}
 
-  const nextId = useRef(3);
+const DEFAULT_LOGS: LogLine[] = [
+  { id: 1, kind: "info", text: "// ctlinker/web v2.0 synced shell ready" },
+  { id: 2, kind: "info", text: "Type help, ls, or click any file in the left tree." },
+];
+
+function getTtyStore(): TtyStore | undefined {
+  if (typeof window === "undefined") return undefined;
+  return (window as unknown as { __ctlinkerTTY?: TtyStore }).__ctlinkerTTY;
+}
+
+function setTtyStore(store: TtyStore) {
+  if (typeof window === "undefined") return;
+  (window as unknown as { __ctlinkerTTY?: TtyStore }).__ctlinkerTTY = store;
+}
+
+export function DockedTTY({ entries, directories }: DockedTTYProps) {
+  const saved = getTtyStore();
+  const [open, setOpen] = useState(saved?.open ?? true);
+  const [cwd, setCwd] = useState(saved?.cwd ?? "~");
+  const [input, setInput] = useState("");
+  const [history, setHistory] = useState<string[]>(saved?.history ?? []);
+  const [historyIdx, setHistoryIdx] = useState(-1);
+  const [logs, setLogs] = useState<LogLine[]>(saved?.logs ?? DEFAULT_LOGS);
+
+  const nextId = useRef(saved?.nextId ?? 3);
   const outputRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,18 +58,27 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
   };
 
   useEffect(() => {
-    if (window.innerWidth < 1024) setOpen(false);
+    if (!saved && window.innerWidth < 1024) setOpen(false);
   }, []);
+
+  useEffect(() => {
+    setTtyStore({ open, cwd, history, logs, nextId: nextId.current });
+    window.dispatchEvent(new CustomEvent("workspace:tty-state", { detail: { open } }));
+  }, [open, cwd, history, logs]);
+
+  useEffect(() => {
+    const onPageLoad = () => {
+      window.dispatchEvent(new CustomEvent("workspace:tty-state", { detail: { open } }));
+    };
+    document.addEventListener("astro:page-load", onPageLoad);
+    return () => document.removeEventListener("astro:page-load", onPageLoad);
+  }, [open]);
 
   useEffect(() => {
     if (outputRef.current) {
       outputRef.current.scrollTop = outputRef.current.scrollHeight;
     }
   }, [logs]);
-
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent("workspace:tty-state", { detail: { open } }));
-  }, [open]);
 
   useEffect(() => {
     const onToggle = () => {
@@ -109,7 +139,7 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
 
     setHistory((prev) => [cmdLine, ...prev]);
     setHistoryIdx(-1);
-    pushLog({ kind: "cmd", prompt: `ctlinker@web:${cwd}$`, text: cmdLine });
+    pushLog({ kind: "cmd", prompt: cwd, text: cmdLine });
 
     const [cmd, ...args] = cmdLine.split(/\s+/);
     const arg = args.join(" ");
@@ -183,6 +213,7 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
 
       case "theme": {
         const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("ctlinker-theme", isDark ? "dark" : "light");
         window.dispatchEvent(new CustomEvent("workspace:theme-change", { detail: { isDark } }));
         pushLog({ kind: "info", text: `theme switched to ${isDark ? "dark" : "light"}` });
         break;
@@ -267,9 +298,18 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
         {logs.map((line) => {
           if (line.kind === "cmd") {
             return (
-              <div key={line.id}>
-                <span class="text-accent">{line.prompt}</span>{" "}
-                <span class="text-primary">{line.text}</span>
+              <div key={line.id} class="leading-tight">
+                <div class="tty-prompt-top">
+                  <span>┌──(</span>
+                  <span class="tty-prompt-user">ctlinker㉿web</span>
+                  <span>)-[</span>
+                  <span class="tty-prompt-path">{line.prompt}</span>
+                  <span>]</span>
+                </div>
+                <div class="tty-prompt-row">
+                  <span class="tty-prompt-glyph">└─$</span>
+                  <span class="text-primary break-all">{line.text}</span>
+                </div>
               </div>
             );
           }
@@ -351,18 +391,27 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
           <button type="button" onClick={() => runCommand("help")} class="tty-hint-btn">help</button>
         </div>
         <form onSubmit={handleSubmit} class="tty-form">
-          <span class="tty-prompt">ctlinker@web:{cwd}$</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onInput={(e) => setInput((e.target as HTMLInputElement).value)}
-            onKeyDown={handleKeyDown}
-            autocomplete="off"
-            spellcheck={false}
-            placeholder="type command..."
-            class="tty-input"
-          />
+          <div class="tty-prompt-top">
+            <span>┌──(</span>
+            <span class="tty-prompt-user">ctlinker㉿web</span>
+            <span>)-[</span>
+            <span class="tty-prompt-path">{cwd}</span>
+            <span>]</span>
+          </div>
+          <div class="tty-prompt-row">
+            <span class="tty-prompt-glyph">└─$</span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onInput={(e) => setInput((e.target as HTMLInputElement).value)}
+              onKeyDown={handleKeyDown}
+              autocomplete="off"
+              spellcheck={false}
+              placeholder="type command..."
+              class="tty-input"
+            />
+          </div>
         </form>
       </div>
     </aside>

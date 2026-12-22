@@ -48,7 +48,7 @@
   }
 
   .tty-form {
-    @apply flex items-center gap-1.5 border px-2 py-1.5 transition-colors;
+    @apply flex flex-col gap-0.5 border px-2.5 py-1.5 transition-colors;
     background-color: var(--bg-canvas);
     border-color: var(--border-hairline);
   }
@@ -57,8 +57,26 @@
     border-color: var(--accent);
   }
 
-  .tty-prompt {
-    @apply shrink-0 font-medium;
+  .tty-prompt-top {
+    @apply flex items-center text-[11px] leading-tight truncate;
+    color: var(--text-muted);
+  }
+
+  .tty-prompt-user {
+    @apply font-semibold;
+    color: var(--accent);
+  }
+
+  .tty-prompt-path {
+    color: var(--text-primary);
+  }
+
+  .tty-prompt-row {
+    @apply flex items-center gap-1.5 leading-snug;
+  }
+
+  .tty-prompt-glyph {
+    @apply shrink-0 font-semibold;
     color: var(--accent);
   }
 

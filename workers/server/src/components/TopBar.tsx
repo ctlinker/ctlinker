@@ -31,6 +31,7 @@ export function TopBar() {
 
   const handleToggleTheme = () => {
     const nextDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("ctlinker-theme", nextDark ? "dark" : "light");
     setIsDark(nextDark);
     window.dispatchEvent(new CustomEvent("workspace:theme-change", { detail: { isDark: nextDark } }));
   };
