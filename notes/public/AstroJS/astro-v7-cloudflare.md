@@ -2,6 +2,7 @@
 title: Setup Astro v7 with Cloudflare
 description: How to set up AstroJS v7 with Cloudflare
 tag:
+  - astrojs
   - astro@v7
   - cloudflare@v15
 ---

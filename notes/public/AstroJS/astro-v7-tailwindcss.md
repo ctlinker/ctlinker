@@ -2,6 +2,7 @@
 title: Setup Astro v7 with Tailwind CSS
 description: How to set up Tailwind CSS v4 with AstroJS v7
 tag:
+  - astrojs
   - astro@v7
   - tailwindcss@v4
 ---
