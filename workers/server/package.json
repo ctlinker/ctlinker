@@ -31,8 +31,10 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/preact": "^6.1.7",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "v7",
+    "preact": "^11.3.0",
     "tailwindcss": "^4.3.5"
   }
 }
