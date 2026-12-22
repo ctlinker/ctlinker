@@ -3,10 +3,11 @@
     @apply w-60 shrink-0 border-r flex flex-col fixed lg:static inset-y-10 left-0 z-30 transition-transform duration-150;
     background-color: var(--bg-panel);
     border-color: var(--border-hairline);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
   .sidebar-header {
-    @apply h-9 px-3 border-b flex items-center justify-between font-mono text-[11px] uppercase tracking-wider;
+    @apply h-11 shrink-0 px-3 border-b flex items-center justify-between font-mono text-[11px] uppercase tracking-wider;
     border-color: var(--border-hairline);
     color: var(--text-muted);
   }

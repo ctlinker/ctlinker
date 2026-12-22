@@ -5,6 +5,15 @@
     color: var(--text-primary);
   }
 
+  html.dark .workspace-shell {
+    background-image:
+      linear-gradient(180deg, rgba(4, 9, 18, 0.35) 0%, rgba(4, 9, 18, 0.52) 100%),
+      url("/wall.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
   .workspace-body {
     @apply flex-1 flex min-h-0 relative overflow-hidden;
   }
@@ -17,6 +26,7 @@
     @apply h-10 shrink-0 border-b flex items-center justify-between px-3 z-30;
     background-color: var(--bg-panel);
     border-color: var(--border-hairline);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
   .topbar-brand {
@@ -75,10 +85,11 @@
   .viewport {
     @apply flex-1 min-w-0 flex flex-col overflow-hidden select-text;
     background-color: var(--bg-canvas);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
   .viewport-header {
-    @apply shrink-0 border-b px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2;
+    @apply h-11 shrink-0 border-b px-4 sm:px-6 flex items-center justify-between gap-2 overflow-hidden;
     background-color: var(--bg-panel);
     border-color: var(--border-hairline);
   }
@@ -108,6 +119,7 @@
     @apply h-6 shrink-0 border-t flex items-center justify-between font-mono text-[11px] z-30;
     background-color: var(--bg-panel);
     border-color: var(--border-hairline);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
   .statusbar-mode {

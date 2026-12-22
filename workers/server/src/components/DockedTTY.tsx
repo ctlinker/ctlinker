@@ -257,7 +257,7 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
         </div>
       </div>
 
-      <div class="h-2 border-b border-hairline hatch-dense shrink-0" />
+      <div class="h-4 border-b border-hairline hatch-pattern shrink-0" />
 
       <div
         ref={outputRef}

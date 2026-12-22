@@ -3,10 +3,11 @@
     @apply w-full sm:w-96 xl:w-[380px] shrink-0 border-l flex flex-col fixed lg:static inset-y-10 right-0 z-30 transition-all duration-150;
     background-color: var(--bg-panel);
     border-color: var(--border-hairline);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 
   .tty-header {
-    @apply h-9 px-3 border-b flex items-center justify-between font-mono text-[11px];
+    @apply h-11 shrink-0 px-3 border-b flex items-center justify-between font-mono text-[11px];
     border-color: var(--border-hairline);
   }
 

@@ -31,30 +31,34 @@
 }
 
 html.dark {
-  --bg-canvas: #09090b;
-  --bg-panel: #0c0c0f;
-  --bg-elevated: #141418;
-  --bg-code: #0e0e12;
-  --border-hairline: #232329;
-  --border-strong: #32323b;
-  --hatch-line: rgba(255, 255, 255, 0.055);
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --bg-canvas: rgba(7, 13, 24, 0.68);
+  --bg-panel: rgba(11, 18, 32, 0.62);
+  --bg-elevated: rgba(20, 31, 51, 0.72);
+  --bg-code: rgba(8, 14, 26, 0.78);
+  --border-hairline: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --hatch-line: rgba(148, 163, 184, 0.1);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --accent: #f97316;
-  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-soft: rgba(249, 115, 22, 0.16);
   --accent-blue: #38bdf8;
   --accent-indigo: #818cf8;
   --syn-kw: #c084fc;
   --syn-fn: #38bdf8;
   --syn-str: #4ade80;
   --syn-num: #fb923c;
-  --syn-com: #63636e;
+  --syn-com: #94a3b8;
 }
 
 @layer base {
   * {
     box-sizing: border-box;
+  }
+
+  html {
+    font-size: 17px;
   }
 
   html,
