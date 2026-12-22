@@ -1,8 +1,11 @@
 {
   "name": "ctlinker",
-  "module": "index.ts",
   "type": "module",
   "private": true,
+  "workspace": [
+    "workers/*",
+    "."
+  ],
   "scripts": {
     "typecheck": "bun check"
   },
