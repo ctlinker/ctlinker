@@ -1,0 +1,276 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "astro-v7-cloudflare" } },
+    { params: { slug: "astro-v7-tailwindcss" } },
+    { params: { slug: "ppm-compression" } },
+    { params: { slug: "dsa-benchmarks" } },
+  ];
+}
+
+const { slug } = Astro.params;
+const isNotebook = slug === "ppm-compression" || slug === "dsa-benchmarks";
+const activePath = `~/notes/${slug}.${isNotebook ? "ipynb" : "md"}`;
+---
+
+<Layout activePath={activePath}>
+  {slug === "astro-v7-cloudflare" && (
+    <article class="max-w-4xl mx-auto p-6 doc-prose">
+      <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+        // NOTE · DRAFT
+      </div>
+      <h1>Setup Astro v7 with Cloudflare</h1>
+      <p>How to set up AstroJS v7 with Cloudflare Workers using the <code>cf</code> CLI.</p>
+
+      <h2>Init</h2>
+      <p>Initialize the Cloudflare project with <code>cf</code> or <code>bunx cf</code>:</p>
+      <pre><code>bunx cf init .</code></pre>
+      <p>Add Astro and the Cloudflare integration:</p>
+      <pre><code>bun add astro
+bunx astro add cloudflare</code></pre>
+
+      <h2>Configuration</h2>
+      <h3>astro.config.ts</h3>
+      <pre><code>{`import { defineConfig } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
+
+export default defineConfig({
+  output: "server",
+  adapter: cloudflare(),
+});`}</code></pre>
+
+      <h3>cloudflare.config.ts</h3>
+      <p>
+        Point the Worker entrypoint to <code>@astrojs/cloudflare/entrypoints/server</code>:
+      </p>
+      <pre><code>{`import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "@astrojs/cloudflare/entrypoints/server" with {
+  type: "cf-worker",
+};
+
+export default defineConfig({
+  worker: {
+    entrypoint,
+  },
+});`}</code></pre>
+
+      <h2>Build</h2>
+      <pre><code>bun run dev
+bun run build</code></pre>
+    </article>
+  )}
+
+  {slug === "astro-v7-tailwindcss" && (
+    <article class="max-w-4xl mx-auto p-6 doc-prose">
+      <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+        // NOTE · DRAFT
+      </div>
+      <h1>Setup Astro v7 with Tailwind CSS</h1>
+      <p>How to set up Tailwind CSS v4 with AstroJS v7 via <code>@tailwindcss/vite</code>.</p>
+
+      <h2>Install</h2>
+      <pre><code>bunx astro add tailwind</code></pre>
+      <p>Or install manually:</p>
+      <pre><code>bun add tailwindcss @tailwindcss/vite</code></pre>
+
+      <h2>Configuration</h2>
+      <h3>astro.config.ts</h3>
+      <pre><code>{`import { defineConfig } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  adapter: cloudflare(),
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});`}</code></pre>
+
+      <h3>src/styles/global.css</h3>
+      <pre><code>{`@import "tailwindcss";`}</code></pre>
+    </article>
+  )}
+
+  {slug === "ppm-compression" && (
+    <div class="max-w-4xl mx-auto pb-10">
+      <div class="px-6 py-2.5 bg-panel border-b border-hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1.5 text-emerald-500">
+            <span class="w-1.5 h-1.5 bg-emerald-500 inline-block"></span>
+            <span>Python 3.12 · Idle</span>
+          </span>
+          <span class="text-muted">2 Cells</span>
+        </div>
+        <span class="px-2 py-0.5 border border-orange-500/40 bg-accent-soft text-accent text-[10px]">
+          NOTEBOOK
+        </span>
+      </div>
+
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-[10px] text-muted uppercase tracking-widest mb-2">
+          MARKDOWN CELL · [0]
+        </div>
+        <h1 class="text-xl font-bold tracking-tight text-primary mb-2">
+          Prediction by Partial Matching (PPM-D) &amp; Byte-Folding
+        </h1>
+        <p class="text-sm text-secondary leading-relaxed">
+          Evaluating order-<em>k</em> context modeling with escape probability estimation (
+          <code class="font-mono text-xs px-1 py-0.5 bg-elevated border border-hairline text-primary">
+            Method D
+          </code>
+          ) on structured JSON logs and source code corpora.
+        </p>
+      </div>
+
+      <div class="h-4 border-b border-hairline hatch-pattern"></div>
+
+      <div class="p-6">
+        <div class="border border-hairline bg-code">
+          <div class="px-3 py-1.5 border-b border-hairline bg-panel flex items-center justify-between font-mono text-[11px]">
+            <span class="text-accent font-medium">In [1] · python</span>
+            <span class="text-muted">14ms</span>
+          </div>
+          <pre class="p-4 font-mono text-xs overflow-x-auto leading-relaxed"><span class="tok-fn">benchmark_compressors</span>(corpus=<span class="tok-str">"calgary_json_16mb"</span>, codecs=[<span class="tok-str">"gzip-6"</span>, <span class="tok-str">"zstd-9"</span>, <span class="tok-str">"ppm-d4"</span>, <span class="tok-str">"ppm-fold"</span>])</pre>
+
+          <div class="border-t border-hairline bg-panel/70 p-4 space-y-4">
+            <div class="font-mono text-[10px] text-muted uppercase">Out [1] · Benchmark Summary</div>
+            <div class="overflow-x-auto border border-hairline bg-canvas">
+              <table class="w-full text-left font-mono text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-hairline bg-panel text-muted text-[11px]">
+                    <th class="p-2.5 border-r border-hairline">CODEC</th>
+                    <th class="p-2.5 border-r border-hairline">BITS / BYTE</th>
+                    <th class="p-2.5 border-r border-hairline">RATIO</th>
+                    <th class="p-2.5">THROUGHPUT</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-2.5 border-r border-hairline text-primary">gzip-6</td>
+                    <td class="p-2.5 border-r border-hairline text-secondary">2.614</td>
+                    <td class="p-2.5 border-r border-hairline text-secondary">3.06x</td>
+                    <td class="p-2.5 text-secondary">42 MB/s</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border-r border-hairline text-primary">zstd-9</td>
+                    <td class="p-2.5 border-r border-hairline text-secondary">2.190</td>
+                    <td class="p-2.5 border-r border-hairline text-secondary">3.65x</td>
+                    <td class="p-2.5 text-emerald-500">118 MB/s</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border-r border-hairline text-primary">ppm-d4</td>
+                    <td class="p-2.5 border-r border-hairline text-accent font-semibold">1.842</td>
+                    <td class="p-2.5 border-r border-hairline text-accent font-semibold">4.34x</td>
+                    <td class="p-2.5 text-secondary">11 MB/s</td>
+                  </tr>
+                  <tr class="bg-accent-soft/40">
+                    <td class="p-2.5 border-r border-hairline text-primary font-semibold">
+                      ppm-fold (exp)
+                    </td>
+                    <td class="p-2.5 border-r border-hairline text-accent font-semibold">1.718</td>
+                    <td class="p-2.5 border-r border-hairline text-accent font-semibold">4.65x</td>
+                    <td class="p-2.5 text-secondary">14 MB/s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {slug === "dsa-benchmarks" && (
+    <div class="max-w-4xl mx-auto pb-10">
+      <div class="px-6 py-2.5 bg-panel border-b border-hairline flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1.5 text-emerald-500">
+            <span class="w-1.5 h-1.5 bg-emerald-500 inline-block"></span>
+            <span>Python 3.12 · Idle</span>
+          </span>
+          <span class="text-muted">2 Cells</span>
+        </div>
+        <span class="px-2 py-0.5 border border-orange-500/40 bg-accent-soft text-accent text-[10px]">
+          NOTEBOOK
+        </span>
+      </div>
+
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-[10px] text-muted uppercase tracking-widest mb-2">
+          MARKDOWN CELL · [0]
+        </div>
+        <h1 class="text-xl font-bold tracking-tight text-primary mb-2">
+          Sorting Algorithm Empirical Scaling (N = 10³ to 10⁶)
+        </h1>
+        <p class="text-sm text-secondary leading-relaxed">
+          Comparing cache-locality and branch-prediction overhead across{" "}
+          <strong class="text-primary">Radix Sort (LSD-8)</strong>,{" "}
+          <strong class="text-primary">PDQSort</strong>, and{" "}
+          <strong class="text-primary">Timsort</strong> on uniformly distributed 64-bit integers.
+        </p>
+      </div>
+
+      <div class="h-4 border-b border-hairline hatch-pattern"></div>
+
+      <div class="p-6">
+        <div class="border border-hairline bg-code">
+          <div class="px-3 py-1.5 border-b border-hairline bg-panel flex items-center justify-between font-mono text-[11px]">
+            <span class="text-accent font-medium">In [1] · python</span>
+            <span class="text-muted">62ms</span>
+          </div>
+          <pre class="p-4 font-mono text-xs overflow-x-auto leading-relaxed"><span class="tok-kw">import</span> numpy <span class="tok-kw">as</span> np
+sizes = [<span class="tok-num">10_000</span>, <span class="tok-num">100_000</span>, <span class="tok-num">500_000</span>, <span class="tok-num">1_000_000</span>]
+results = <span class="tok-fn">run_suite</span>(sizes, algos=[<span class="tok-str">"radix_lsd8"</span>, <span class="tok-str">"pdqsort"</span>, <span class="tok-str">"timsort"</span>])
+<span class="tok-fn">plot_scaling_svg</span>(results)</pre>
+
+          <div class="border-t border-hairline bg-panel/70 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-muted uppercase mb-3">
+              <span>Out [1] · Execution Time (ms, lower is better)</span>
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1">
+                  <span class="w-2 h-2 bg-orange-500 inline-block"></span> Radix LSD-8
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="w-2 h-2 bg-sky-400 inline-block"></span> PDQSort
+                </span>
+                <span class="flex items-center gap-1">
+                  <span class="w-2 h-2 bg-indigo-400 inline-block"></span> Timsort
+                </span>
+              </div>
+            </div>
+
+            <div class="border border-hairline bg-canvas p-4">
+              <svg viewBox="0 0 600 200" class="w-full h-auto font-mono text-[10px]">
+                <line x1="50" y1="20" x2="580" y2="20" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+                <line x1="50" y1="65" x2="580" y2="65" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+                <line x1="50" y1="110" x2="580" y2="110" stroke="var(--border-hairline)" stroke-dasharray="3 3" />
+                <line x1="50" y1="155" x2="580" y2="155" stroke="var(--border-strong)" />
+                <line x1="50" y1="20" x2="50" y2="155" stroke="var(--border-strong)" />
+
+                <text x="42" y="24" text-anchor="end" fill="var(--text-muted)">120ms</text>
+                <text x="42" y="69" text-anchor="end" fill="var(--text-muted)">80ms</text>
+                <text x="42" y="114" text-anchor="end" fill="var(--text-muted)">40ms</text>
+                <text x="42" y="158" text-anchor="end" fill="var(--text-muted)">0ms</text>
+
+                <text x="90" y="175" text-anchor="middle" fill="var(--text-muted)">10k</text>
+                <text x="240" y="175" text-anchor="middle" fill="var(--text-muted)">100k</text>
+                <text x="400" y="175" text-anchor="middle" fill="var(--text-muted)">500k</text>
+                <text x="550" y="175" text-anchor="middle" fill="var(--text-muted)">1M</text>
+
+                <polyline fill="none" stroke="#818cf8" stroke-width="2" points="90,151 240,138 400,82 550,28" />
+                <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="90,152 240,143 400,104 550,62" />
+                <polyline fill="none" stroke="#f97316" stroke-width="2.5" points="90,153 240,148 400,128 550,105" />
+
+                <rect x="547" y="25" width="6" height="6" fill="#818cf8" />
+                <rect x="547" y="59" width="6" height="6" fill="#38bdf8" />
+                <rect x="547" y="102" width="6" height="6" fill="#f97316" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+</Layout>

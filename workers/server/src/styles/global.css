@@ -1,1 +1,147 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ============================================================
+   ARCHITECTURAL DESIGN TOKENS (Orange / Cloudflare + Tailwind v4)
+   ============================================================ */
+:root {
+  --bg-canvas: #ffffff;
+  --bg-panel: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --bg-code: #f8fafc;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --hatch-line: rgba(9, 9, 11, 0.065);
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #ea580c;
+  --accent-soft: rgba(234, 88, 12, 0.1);
+  --accent-blue: #0284c7;
+  --accent-indigo: #4f46e5;
+  --syn-kw: #9333ea;
+  --syn-fn: #0284c7;
+  --syn-str: #16a34a;
+  --syn-num: #ea580c;
+  --syn-com: #71717a;
+}
+
+html.dark {
+  --bg-canvas: #09090b;
+  --bg-panel: #0c0c0f;
+  --bg-elevated: #141418;
+  --bg-code: #0e0e12;
+  --border-hairline: #232329;
+  --border-strong: #32323b;
+  --hatch-line: rgba(255, 255, 255, 0.055);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-blue: #38bdf8;
+  --accent-indigo: #818cf8;
+  --syn-kw: #c084fc;
+  --syn-fn: #38bdf8;
+  --syn-str: #4ade80;
+  --syn-num: #fb923c;
+  --syn-com: #63636e;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Component Stylesheets */
+@import "./components/layout.css";
+@import "./components/sidebar.css";
+@import "./components/tty.css";
+@import "./components/content.css";
+
+/* Architectural Utility Classes */
+.bg-canvas { background-color: var(--bg-canvas); }
+.bg-panel { background-color: var(--bg-panel); }
+.bg-elevated { background-color: var(--bg-elevated); }
+.bg-code { background-color: var(--bg-code); }
+.border-hairline { border-color: var(--border-hairline); }
+.border-strong { border-color: var(--border-strong); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent); }
+.bg-accent-soft { background-color: var(--accent-soft); }
+
+/* Signature 45-degree Tailwind v4 hatched gutters */
+.hatch-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-line),
+    var(--hatch-line) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.hatch-dense {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-line),
+    var(--hatch-line) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+/* Minimalist architectural scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Syntax highlighting tokens */
+.tok-kw { color: var(--syn-kw); }
+.tok-fn { color: var(--syn-fn); }
+.tok-str { color: var(--syn-str); }
+.tok-num { color: var(--syn-num); }
+.tok-com { color: var(--syn-com); font-style: italic; }
+
+@keyframes cellPulse {
+  0%, 100% { border-color: var(--border-hairline); }
+  50% { border-color: var(--accent); }
+}
+.cell-running {
+  animation: cellPulse 0.45s ease-in-out infinite;
+}

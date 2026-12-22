@@ -1,0 +1,72 @@
+@layer components {
+  .tty-pane {
+    @apply w-full sm:w-96 xl:w-[380px] shrink-0 border-l flex flex-col fixed lg:static inset-y-10 right-0 z-30 transition-all duration-150;
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .tty-header {
+    @apply h-9 px-3 border-b flex items-center justify-between font-mono text-[11px];
+    border-color: var(--border-hairline);
+  }
+
+  .tty-header-btn {
+    @apply px-1.5 py-0.5 border text-[10px] transition-colors cursor-pointer;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+    color: var(--text-muted);
+  }
+
+  .tty-header-btn:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .tty-output {
+    @apply flex-1 overflow-y-auto p-3 font-mono text-[12px] leading-relaxed space-y-2 select-text cursor-text;
+    background-color: var(--bg-canvas);
+  }
+
+  .tty-footer {
+    @apply shrink-0 border-t p-2.5 font-mono text-[12px];
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+  }
+
+  .tty-hints {
+    @apply flex items-center gap-1.5 mb-1.5 text-[10px];
+    color: var(--text-muted);
+  }
+
+  .tty-hint-btn {
+    @apply underline decoration-dotted cursor-pointer transition-colors;
+  }
+
+  .tty-hint-btn:hover {
+    color: var(--accent);
+  }
+
+  .tty-form {
+    @apply flex items-center gap-1.5 border px-2 py-1.5 transition-colors;
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+  }
+
+  .tty-form:focus-within {
+    border-color: var(--accent);
+  }
+
+  .tty-prompt {
+    @apply shrink-0 font-medium;
+    color: var(--accent);
+  }
+
+  .tty-input {
+    @apply flex-1 min-w-0 bg-transparent outline-none text-[12px];
+    color: var(--text-primary);
+  }
+
+  .tty-input::placeholder {
+    color: var(--text-muted);
+  }
+}

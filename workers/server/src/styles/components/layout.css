@@ -1,0 +1,134 @@
+@layer components {
+  .workspace-shell {
+    @apply h-screen w-screen overflow-hidden flex flex-col select-none;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .workspace-body {
+    @apply flex-1 flex min-h-0 relative overflow-hidden;
+  }
+
+  .mobile-backdrop {
+    @apply fixed inset-0 bg-black/60 z-20 lg:hidden;
+  }
+
+  .topbar {
+    @apply h-10 shrink-0 border-b flex items-center justify-between px-3 z-30;
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .topbar-brand {
+    @apply flex items-center gap-2 text-left;
+  }
+
+  .topbar-brand-dot {
+    @apply w-2 h-2 bg-orange-500 inline-block shrink-0;
+  }
+
+  .topbar-brand-text {
+    @apply font-mono text-xs font-semibold tracking-tight transition-colors;
+    color: var(--text-primary);
+  }
+
+  .topbar-brand:hover .topbar-brand-text {
+    color: var(--accent);
+  }
+
+  .topbar-version {
+    @apply hidden sm:inline-block font-mono text-[11px] border-l pl-2.5;
+    color: var(--text-muted);
+    border-color: var(--border-hairline);
+  }
+
+  .topbar-btn {
+    @apply p-1.5 border transition-colors flex items-center justify-center cursor-pointer;
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+    color: var(--text-secondary);
+  }
+
+  .topbar-btn:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .topbar-clock {
+    @apply hidden md:flex items-center gap-1.5 px-2 py-1 border;
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+    color: var(--text-muted);
+  }
+
+  .topbar-tty-btn {
+    @apply px-2.5 py-1 border transition-colors flex items-center gap-1.5 font-medium cursor-pointer;
+    border-color: var(--border-hairline);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .topbar-tty-btn:hover {
+    background-color: var(--bg-elevated);
+  }
+
+  .viewport {
+    @apply flex-1 min-w-0 flex flex-col overflow-hidden select-text;
+    background-color: var(--bg-canvas);
+  }
+
+  .viewport-header {
+    @apply shrink-0 border-b px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2;
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .viewport-breadcrumb {
+    @apply font-mono text-xs flex items-center gap-1.5;
+    color: var(--text-secondary);
+  }
+
+  .viewport-meta {
+    @apply font-mono text-[11px] flex items-center gap-3;
+    color: var(--text-muted);
+  }
+
+  .viewport-tag {
+    @apply px-1.5 py-0.5 border text-[10px];
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+    color: var(--text-secondary);
+  }
+
+  .viewport-scroll {
+    @apply flex-1 overflow-y-auto;
+  }
+
+  .statusbar {
+    @apply h-6 shrink-0 border-t flex items-center justify-between font-mono text-[11px] z-30;
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .statusbar-mode {
+    @apply h-full px-2.5 bg-orange-500 text-zinc-950 font-semibold flex items-center tracking-wider;
+  }
+
+  .statusbar-branch {
+    @apply h-full px-2.5 border-r flex items-center gap-1.5;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+  }
+
+  .statusbar-path {
+    @apply h-full px-2.5 flex items-center truncate max-w-[180px] sm:max-w-xs;
+    color: var(--text-secondary);
+  }
+
+  .statusbar-cell {
+    @apply h-full px-2.5 border-l flex items-center;
+    border-color: var(--border-hairline);
+    color: var(--text-secondary);
+  }
+}

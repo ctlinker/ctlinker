@@ -1,0 +1,69 @@
+@layer components {
+  .sidebar {
+    @apply w-60 shrink-0 border-r flex flex-col fixed lg:static inset-y-10 left-0 z-30 transition-transform duration-150;
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .sidebar-header {
+    @apply h-9 px-3 border-b flex items-center justify-between font-mono text-[11px] uppercase tracking-wider;
+    border-color: var(--border-hairline);
+    color: var(--text-muted);
+  }
+
+  .sidebar-count {
+    @apply text-[10px] px-1.5 py-0.5 border;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+  }
+
+  .sidebar-tree {
+    @apply flex-1 overflow-y-auto py-2 px-2 font-mono text-xs space-y-0.5 select-none;
+  }
+
+  .sidebar-dir {
+    @apply w-full flex items-center gap-1.5 py-1 pr-2 text-left font-semibold cursor-pointer transition-colors;
+    color: var(--text-primary);
+  }
+
+  .sidebar-dir:hover {
+    background-color: var(--bg-elevated);
+  }
+
+  .sidebar-file {
+    @apply w-full flex items-center justify-between py-1 pr-2 transition-colors border-l-2;
+    border-left-color: transparent;
+    color: var(--text-secondary);
+  }
+
+  .sidebar-file:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .sidebar-file[data-active="true"] {
+    border-left-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--text-primary);
+    @apply font-medium;
+  }
+
+  .sidebar-badge {
+    @apply text-[9px] px-1 border uppercase ml-1 shrink-0;
+  }
+
+  .sidebar-badge--md {
+    @apply text-sky-400 border-sky-400/30;
+  }
+
+  .sidebar-badge--ipynb {
+    @apply text-orange-500 border-orange-500/40;
+  }
+
+  .sidebar-footer {
+    @apply p-3 border-t font-mono text-[11px] space-y-1.5;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+  }
+}

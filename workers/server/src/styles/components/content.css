@@ -1,0 +1,127 @@
+@layer components {
+  .nb-toolbar {
+    @apply px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 font-mono text-[11px];
+    background-color: var(--bg-panel);
+    border-color: var(--border-hairline);
+  }
+
+  .nb-cell {
+    @apply border;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-code);
+  }
+
+  .nb-cell-header {
+    @apply px-3 py-1.5 border-b flex items-center justify-between font-mono text-[11px];
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+  }
+
+  .nb-cell-code {
+    @apply p-4 font-mono text-xs overflow-x-auto leading-relaxed;
+  }
+
+  .nb-cell-output {
+    @apply border-t p-4;
+    border-color: var(--border-hairline);
+    background-color: color-mix(in srgb, var(--bg-panel) 70%, transparent);
+  }
+
+  .heatmap-box {
+    @apply p-4 border overflow-x-auto;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+  }
+
+  .heatmap-cell {
+    @apply w-2.5 h-2.5 border transition-transform hover:scale-125 cursor-crosshair;
+  }
+
+  .heatmap-cell--0 {
+    background-color: var(--bg-elevated);
+    border-color: var(--border-hairline);
+  }
+
+  .heatmap-cell--1 {
+    @apply bg-orange-500/25 border-orange-500/30;
+  }
+
+  .heatmap-cell--2 {
+    @apply bg-orange-500/50 border-orange-500/40;
+  }
+
+  .heatmap-cell--3 {
+    @apply bg-orange-500/75 border-orange-500/60;
+  }
+
+  .heatmap-cell--4 {
+    @apply bg-orange-500 border-orange-400;
+  }
+
+  .doc-prose h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0 0 0.75rem;
+  }
+
+  .doc-prose h2 {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin: 1.75rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .doc-prose h3 {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .doc-prose p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+  }
+
+  .doc-prose ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+  }
+
+  .doc-prose li {
+    margin-bottom: 0.25rem;
+  }
+
+  .doc-prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.125rem 0.35rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-primary);
+  }
+
+  .doc-prose pre {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    background-color: var(--bg-code);
+    border: 1px solid var(--border-hairline);
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0.5rem 0 1rem;
+  }
+}

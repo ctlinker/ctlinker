@@ -1,0 +1,178 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: "livisk" } },
+    { params: { slug: "bory" } },
+    { params: { slug: "monitext" } },
+  ];
+}
+
+const { slug } = Astro.params;
+const activePath = `~/projects/${slug}.md`;
+---
+
+<Layout activePath={activePath}>
+  {slug === "livisk" && (
+    <div class="max-w-4xl mx-auto">
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+          // PROJECT_SPEC · 01
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-primary mb-2">Livisk</h1>
+        <p class="text-sm text-secondary leading-relaxed max-w-2xl">
+          A statically-typed systems and declarative UI language designed to compile cleanly to
+          WebAssembly and native targets. Built on top of <strong class="text-primary">Falone</strong>,
+          a custom Go-based PEG parser generator and IR pipeline.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline font-mono">
+        <div class="p-4 border-r border-b sm:border-b-0 border-hairline">
+          <div class="text-[10px] text-muted uppercase">Compiler</div>
+          <div class="text-sm font-semibold text-primary mt-1">Falone (Go/PEG)</div>
+        </div>
+        <div class="p-4 sm:border-r border-b sm:border-b-0 border-hairline">
+          <div class="text-[10px] text-muted uppercase">Targets</div>
+          <div class="text-sm font-semibold text-accent mt-1">WASM · Native</div>
+        </div>
+        <div class="p-4 border-r border-hairline">
+          <div class="text-[10px] text-muted uppercase">LTO</div>
+          <div class="text-sm font-semibold text-primary mt-1">thinlto</div>
+        </div>
+        <div class="p-4">
+          <div class="text-[10px] text-muted uppercase">Status</div>
+          <div class="text-sm font-semibold text-emerald-500 mt-1">Active R&amp;D</div>
+        </div>
+      </div>
+
+      <div class="h-4 border-b border-hairline hatch-pattern"></div>
+
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-xs text-muted mb-3">SYNTAX PREVIEW · component.lvk</div>
+        <div class="border border-hairline bg-code p-4 font-mono text-xs overflow-x-auto leading-relaxed">
+          <pre><span class="tok-kw">component</span> <span class="tok-fn">MetricTile</span>(label: <span class="tok-kw">str</span>, value: <span class="tok-kw">u64</span>) {"{"}
+  <span class="tok-kw">state</span> delta: <span class="tok-kw">i32</span> = <span class="tok-num">0</span>
+
+  <span class="tok-kw">view</span> {"{"}
+    &lt;<span class="tok-fn">Box</span> border=<span class="tok-str">"1px solid hairline"</span> pad=<span class="tok-num">12</span>&gt;
+      &lt;<span class="tok-fn">Mono</span> muted&gt;{"{label}"}&lt;/<span class="tok-fn">Mono</span>&gt;
+      &lt;<span class="tok-fn">Stat</span> value={"{value + delta}"} /&gt;
+    &lt;/<span class="tok-fn">Box</span>&gt;
+  {"}"}
+{"}"}</pre>
+        </div>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-secondary">
+        <div>
+          <h2 class="font-mono text-xs font-semibold text-primary uppercase tracking-wider mb-2">
+            Pipeline Architecture
+          </h2>
+          <p class="leading-relaxed">
+            Source files pass through Falone's packrat PEG parser into a typed AST, followed by a
+            zero-allocation reactive graph pass that emits direct DOM/Wasm instructions without a
+            virtual DOM diffing layer.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-mono text-xs font-semibold text-primary uppercase tracking-wider mb-2">
+            Design Goals
+          </h2>
+          <ul class="space-y-1.5 font-mono text-xs">
+            <li><span class="text-accent">01.</span> Deterministic memory layout for UI trees</li>
+            <li><span class="text-accent">02.</span> Sub-50ms incremental rebuilds</li>
+            <li><span class="text-accent">03.</span> Seamless C/Wasm FFI interop</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {slug === "bory" && (
+    <div class="max-w-4xl mx-auto">
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+          // PROJECT_SPEC · 02
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-primary mb-2">Bory Studio</h1>
+        <p class="text-sm text-secondary leading-relaxed max-w-2xl">
+          Independent solo software studio focused on shipping resilient, low-latency commercial
+          platforms tailored for West African markets and modern web infrastructure.
+        </p>
+      </div>
+
+      <div class="h-4 border-b border-hairline hatch-pattern"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border-b border-hairline">
+        <div class="p-6 border-b md:border-b-0 md:border-r border-hairline">
+          <div class="flex items-center justify-between font-mono text-xs mb-2">
+            <span class="text-primary font-semibold">Eventrip-ABJ</span>
+            <span class="px-1.5 py-0.5 border border-hairline bg-panel text-accent text-[10px]">
+              LIVE
+            </span>
+          </div>
+          <p class="text-sm text-secondary leading-relaxed mb-4">
+            End-to-end event discovery, QR ticketing, and real-time organizer analytics platform
+            built for Abidjan's cultural and tech scene.
+          </p>
+          <div class="font-mono text-[11px] text-muted">
+            Stack: Hono · Bun · PostgreSQL · Cloudflare Edge
+          </div>
+        </div>
+
+        <div class="p-6">
+          <div class="flex items-center justify-between font-mono text-xs mb-2">
+            <span class="text-primary font-semibold">NoStress</span>
+            <span class="px-1.5 py-0.5 border border-hairline bg-panel text-emerald-500 text-[10px]">
+              PRODUCTION
+            </span>
+          </div>
+          <p class="text-sm text-secondary leading-relaxed mb-4">
+            Streamlined booking and operational workflow engine designed to eliminate friction in
+            local logistics and service scheduling.
+          </p>
+          <div class="font-mono text-[11px] text-muted">
+            Stack: TypeScript · React · Astro · Edge Workers
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {slug === "monitext" && (
+    <div class="max-w-4xl mx-auto">
+      <div class="p-6 border-b border-hairline">
+        <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+          // PROJECT_SPEC · 03
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-primary mb-2">Monitext</h1>
+        <p class="text-sm text-secondary leading-relaxed max-w-2xl">
+          A modular, multi-package observability framework and structured event-bus logger
+          engineered for microservices and CLI toolchains.
+        </p>
+      </div>
+
+      <div class="h-4 border-b border-hairline hatch-pattern"></div>
+
+      <div class="p-6">
+        <div class="font-mono text-xs text-muted mb-3">PACKAGE TOPOLOGY</div>
+        <div class="border border-hairline divide-y divide-hairline font-mono text-xs">
+          <div class="p-3.5 flex items-center justify-between bg-panel/50">
+            <span class="text-primary font-semibold">@monitext/core</span>
+            <span class="text-secondary">Typed event-bus &amp; ring-buffer dispatcher</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span class="text-primary font-semibold">@monitext/tty</span>
+            <span class="text-secondary">ANSI hairline formatter for terminal streams</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-panel/50">
+            <span class="text-primary font-semibold">@monitext/sink-http</span>
+            <span class="text-secondary">Batched NDJSON telemetry forwarder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+</Layout>

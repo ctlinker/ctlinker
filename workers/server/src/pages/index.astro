@@ -1,6 +1,121 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import { Heatmap } from "../components/Heatmap";
+
+const featured = [
+  {
+    href: "/projects/livisk",
+    path: "~/projects/livisk.md",
+    name: "livisk.md",
+    tag: "COMPILER",
+    desc: "Declarative UI & systems language targeting Wasm/native via Falone PEG.",
+  },
+  {
+    href: "/projects/bory",
+    path: "~/projects/bory.md",
+    name: "bory.md",
+    tag: "STUDIO",
+    desc: "Solo software studio behind Eventrip-ABJ and NoStress.",
+  },
+  {
+    href: "/notes/astro-v7-cloudflare",
+    path: "~/notes/astro-v7-cloudflare.md",
+    name: "astro-v7-cloudflare.md",
+    tag: "NOTE",
+    desc: "How to set up AstroJS v7 with Cloudflare Workers using cf CLI.",
+  },
+  {
+    href: "/notes/ppm-compression",
+    path: "~/notes/ppm-compression.ipynb",
+    name: "ppm-compression.ipynb",
+    tag: "NOTEBOOK",
+    desc: "Prediction by Partial Matching & lossless byte-folding experiments.",
+  },
+];
 ---
 
-<body>
-  <div>Hello Astro v1</div>
-</body>
+<Layout activePath="~/README.md">
+  <div class="max-w-4xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 border-b border-hairline">
+      <div class="md:col-span-5 p-6 border-b md:border-b-0 md:border-r border-hairline flex flex-col justify-between bg-panel/40">
+        <div>
+          <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+            // SYSTEM_IDENTITY
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-primary mb-1">ctlinker</h1>
+          <p class="font-mono text-xs text-secondary mb-4">Systems &amp; Full-Stack Engineer</p>
+          <p class="text-sm text-secondary leading-relaxed">
+            I'm a hobbyist who's in love with computers in general. From system architecture to OS
+            modding, I love it all. This workspace doubles as my public portfolio and interactive
+            research notebook headspace.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-hairline flex items-center gap-2 font-mono text-[11px]">
+          <span class="viewport-tag">Abidjan, CI</span>
+          <span class="px-2 py-0.5 border border-orange-500/40 bg-accent-soft text-accent">GMT+0</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 p-6 font-mono text-xs bg-canvas">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
+          <span class="text-accent font-semibold">ctlinker@portfolio</span>
+          <span class="text-muted text-[11px]">$ fastfetch --minimal</span>
+        </div>
+        <div class="space-y-2">
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">OS</span>
+            <span class="col-span-9 text-primary">ctlinker/web v2.0 (Architectural)</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">Shell</span>
+            <span class="col-span-9 text-accent">/bin/portfolio (synced TTY)</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">Lang</span>
+            <span class="col-span-9 text-primary">Go · TypeScript · C · Rust · Zig</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">Stack</span>
+            <span class="col-span-9 text-primary">Astro v7 · Preact · Cloudflare · Tailwind v4</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">Font</span>
+            <span class="col-span-9 text-secondary">IBM Plex Mono</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2">
+            <span class="col-span-3 text-muted">Work</span>
+            <span class="col-span-9 text-emerald-500">Open to missions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-5 border-b border-hairline hatch-pattern"></div>
+
+    <Heatmap />
+
+    <div class="h-5 border-b border-hairline hatch-pattern"></div>
+
+    <div class="p-6">
+      <div class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4">
+        // Featured Compartments
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline">
+        {featured.map((item) => (
+          <a
+            href={item.href}
+            class="text-left p-4 border-r border-b border-hairline hover:bg-panel transition-colors group"
+          >
+            <div class="flex items-center justify-between mb-1.5 font-mono text-[11px]">
+              <span class="text-primary font-semibold group-hover:text-accent transition-colors">
+                {item.name}
+              </span>
+              <span class="viewport-tag">{item.tag}</span>
+            </div>
+            <p class="text-xs text-secondary leading-relaxed">{item.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
