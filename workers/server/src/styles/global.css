@@ -80,6 +80,7 @@ html.dark {
 @import "./components/sidebar.css";
 @import "./components/tty.css";
 @import "./components/content.css";
+@import "./components/code.css";
 
 /* Architectural Utility Classes */
 .bg-canvas { background-color: var(--bg-canvas); }

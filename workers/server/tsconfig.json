@@ -20,6 +20,7 @@
     "jsxImportSource": "preact"
   },
   "include": [
+    ".astro/types.d.ts",
     "src",
     "test",
     "cloudflare.config.ts",

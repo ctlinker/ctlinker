@@ -1,0 +1,47 @@
+@layer components {
+  .code-block {
+    @apply border my-4 overflow-hidden;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-code);
+  }
+
+  .code-block-header {
+    @apply h-8 px-3 border-b flex items-center justify-between gap-2 font-mono text-[11px];
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+  }
+
+  .code-block-label {
+    @apply flex items-center gap-2 min-w-0 truncate;
+    color: var(--text-secondary);
+  }
+
+  .code-block-badge {
+    @apply text-[10px] px-1.5 py-0.5 border uppercase shrink-0;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+    color: var(--accent);
+  }
+
+  .code-block-copy {
+    @apply px-2 py-0.5 border text-[10px] uppercase tracking-wider shrink-0 transition-colors cursor-pointer;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+  }
+
+  .code-block-copy:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .code-block-copy[data-copied="true"] {
+    @apply text-emerald-500 border-emerald-500/40;
+  }
+
+  .doc-prose .code-block > pre {
+    margin: 0;
+    border: 0;
+    background-color: transparent;
+  }
+}

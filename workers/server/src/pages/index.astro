@@ -1,37 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Heatmap } from "../components/Heatmap";
+import { getVfs } from "../lib/vfs-server";
 
-const featured = [
-  {
-    href: "/projects/livisk",
-    path: "~/projects/livisk.md",
-    name: "livisk.md",
-    tag: "COMPILER",
-    desc: "Declarative UI & systems language targeting Wasm/native via Falone PEG.",
-  },
-  {
-    href: "/projects/bory",
-    path: "~/projects/bory.md",
-    name: "bory.md",
-    tag: "STUDIO",
-    desc: "Solo software studio behind Eventrip-ABJ and NoStress.",
-  },
-  {
-    href: "/notes/astro-v7-cloudflare",
-    path: "~/notes/astro-v7-cloudflare.md",
-    name: "astro-v7-cloudflare.md",
-    tag: "NOTE",
-    desc: "How to set up AstroJS v7 with Cloudflare Workers using cf CLI.",
-  },
-  {
-    href: "/notes/ppm-compression",
-    path: "~/notes/ppm-compression.ipynb",
-    name: "ppm-compression.ipynb",
-    tag: "NOTEBOOK",
-    desc: "Prediction by Partial Matching & lossless byte-folding experiments.",
-  },
-];
+const { entries } = getVfs();
+const featured = entries.filter((e) => e.path !== "~/README.md");
 ---
 
 <Layout activePath="~/README.md">
@@ -98,24 +71,30 @@ const featured = [
 
     <div class="p-6">
       <div class="font-mono text-[11px] text-muted uppercase tracking-widest mb-4">
-        // Featured Compartments
+        // Public Notes ({featured.length})
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline">
-        {featured.map((item) => (
-          <a
-            href={item.href}
-            class="text-left p-4 border-r border-b border-hairline hover:bg-panel transition-colors group"
-          >
-            <div class="flex items-center justify-between mb-1.5 font-mono text-[11px]">
-              <span class="text-primary font-semibold group-hover:text-accent transition-colors">
-                {item.name}
-              </span>
-              <span class="viewport-tag">{item.tag}</span>
-            </div>
-            <p class="text-xs text-secondary leading-relaxed">{item.desc}</p>
-          </a>
-        ))}
-      </div>
+      {featured.length === 0 ? (
+        <p class="font-mono text-xs text-muted">No public notes found in notes/public/.</p>
+      ) : (
+        <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline">
+          {featured.map((item) => (
+            <a
+              href={item.href}
+              class="text-left p-4 border-r border-b border-hairline hover:bg-panel transition-colors group"
+            >
+              <div class="flex items-center justify-between mb-1.5 font-mono text-[11px]">
+                <span class="text-primary font-semibold group-hover:text-accent transition-colors truncate">
+                  {item.title}
+                </span>
+                <span class="viewport-tag uppercase ml-2 shrink-0">{item.type}</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed">
+                {item.summary || item.path}
+              </p>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </Layout>

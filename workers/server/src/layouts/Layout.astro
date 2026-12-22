@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
-import { VFS_DIRECTORIES, VFS_ENTRIES, findByPath } from "../lib/fs";
+import { getVfs } from "../lib/vfs-server";
 import { TopBar } from "../components/TopBar";
 import { FileTree } from "../components/FileTree";
 import { DockedTTY } from "../components/DockedTTY";
@@ -12,9 +12,11 @@ interface Props {
   activePath: string;
 }
 
+const { entries, directories, tree } = getVfs();
 const { activePath } = Astro.props;
-const activeFile = findByPath(activePath) ?? VFS_ENTRIES[0];
-const pageTitle = Astro.props.title ?? `${activeFile.name} — ctlinker://portfolio`;
+const activeFile = entries.find((e) => e.path === activePath) ?? entries[0];
+const pageTitle =
+  Astro.props.title ?? `${activeFile.name} — ctlinker://portfolio`;
 const pathParts = activeFile.path.split("/");
 ---
 
@@ -42,7 +44,12 @@ const pathParts = activeFile.path.split("/");
         onclick="window.dispatchEvent(new CustomEvent('workspace:close-drawers'))"
       />
 
-      <FileTree client:load entries={VFS_ENTRIES} activePath={activeFile.path} />
+      <FileTree
+        client:load
+        tree={tree}
+        totalFiles={entries.length}
+        activePath={activeFile.path}
+      />
 
       <main class="viewport">
         <div class="viewport-header">
@@ -80,8 +87,8 @@ const pathParts = activeFile.path.split("/");
       <DockedTTY
         client:load
         transition:persist="right-tty"
-        entries={VFS_ENTRIES}
-        directories={VFS_DIRECTORIES}
+        entries={entries}
+        directories={directories}
       />
     </div>
 

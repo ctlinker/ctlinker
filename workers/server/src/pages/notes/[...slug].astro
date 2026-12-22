@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { CodeBlockEnhancer } from "../../components/CodeBlockEnhancer";
+import { getVfs } from "../../lib/vfs-server";
+
+export async function getStaticPaths() {
+  const { entries } = getVfs();
+  const noteDocs = await getCollection("notes");
+  const docsBySlug = new Map(
+    noteDocs.map((doc) => [doc.id.replace(/\.md$/i, ""), doc]),
+  );
+
+  return entries
+    .filter((entry) => entry.path !== "~/README.md")
+    .map((entry) => ({
+      params: { slug: entry.slug },
+      props: {
+        entry,
+        doc: docsBySlug.get(entry.slug.toLowerCase()) ?? docsBySlug.get(entry.slug),
+      },
+    }));
+}
+
+const { entry, doc } = Astro.props;
+const rendered = doc ? await render(doc) : null;
+const Content = rendered?.Content;
+---
+
+<Layout activePath={entry.path} title={`${entry.title} — ctlinker://portfolio`}>
+  <article class="max-w-4xl mx-auto p-6 doc-prose">
+    <div class="font-mono text-[11px] text-accent uppercase tracking-widest mb-2">
+      // {entry.dir.replace(/^~\/?/, "") || "notes"} · {entry.type.toUpperCase()}
+    </div>
+    {Content ? (
+      <Content />
+    ) : (
+      <p class="font-mono text-xs text-muted">
+        Unable to render {entry.path}.
+      </p>
+    )}
+  </article>
+  <CodeBlockEnhancer client:load />
+</Layout>

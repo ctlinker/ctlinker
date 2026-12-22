@@ -1,18 +1,15 @@
 import { useEffect, useState } from "preact/hooks";
-import type { VfsEntry } from "../lib/fs";
+import type { VfsNode } from "../lib/fs";
 
 interface FileTreeProps {
-  entries: VfsEntry[];
+  tree: VfsNode;
+  totalFiles: number;
   activePath: string;
 }
 
-export function FileTree({ entries, activePath }: FileTreeProps) {
+export function FileTree({ tree, totalFiles, activePath }: FileTreeProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    "~": true,
-    "~/projects": true,
-    "~/notes": true,
-  });
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const onToggle = () => setSidebarOpen((prev) => !prev);
@@ -26,71 +23,58 @@ export function FileTree({ entries, activePath }: FileTreeProps) {
     };
   }, []);
 
-  const toggleDir = (dir: string) => {
-    setExpanded((prev) => ({ ...prev, [dir]: !prev[dir] }));
+  const toggleDir = (dirPath: string) => {
+    setCollapsed((prev) => ({ ...prev, [dirPath]: !prev[dirPath] }));
   };
-
-  const rootFiles = entries.filter((e) => e.dir === "~");
-  const projects = entries.filter((e) => e.dir === "~/projects");
-  const notes = entries.filter((e) => e.dir === "~/notes");
 
   const handleLinkClick = (path: string) => {
     window.dispatchEvent(new CustomEvent("workspace:ui-open", { detail: { path } }));
     if (window.innerWidth < 1024) setSidebarOpen(false);
   };
 
-  const renderFile = (entry: VfsEntry, padClass: string) => (
-    <a
-      key={entry.path}
-      href={entry.href}
-      data-active={activePath === entry.path ? "true" : "false"}
-      onClick={() => handleLinkClick(entry.path)}
-      class={`sidebar-file ${padClass}`}
-    >
-      <span class="truncate">{entry.name}</span>
-      <span class={`sidebar-badge sidebar-badge--${entry.type}`}>{entry.type}</span>
-    </a>
-  );
+  const renderNode = (node: VfsNode, depth: number) => {
+    if (node.kind === "dir") {
+      const isOpen = !collapsed[node.path];
+      return (
+        <div key={node.path} class={depth > 0 ? "mt-0.5" : ""}>
+          <button
+            type="button"
+            onClick={() => toggleDir(node.path)}
+            style={{ paddingLeft: `${depth * 12 + 6}px` }}
+            class="sidebar-dir"
+          >
+            <span class="text-[10px] text-muted w-3 inline-block">{isOpen ? "▾" : "▸"}</span>
+            <span>{node.name}</span>
+          </button>
+          {isOpen && node.children?.map((child) => renderNode(child, depth + 1))}
+        </div>
+      );
+    }
+
+    const entry = node.entry!;
+    return (
+      <a
+        key={node.path}
+        href={entry.href}
+        data-active={activePath === entry.path ? "true" : "false"}
+        onClick={() => handleLinkClick(entry.path)}
+        style={{ paddingLeft: `${depth * 12 + 12}px` }}
+        class="sidebar-file"
+      >
+        <span class="truncate">{entry.name}</span>
+        <span class={`sidebar-badge sidebar-badge--${entry.type}`}>{entry.type}</span>
+      </a>
+    );
+  };
 
   return (
     <aside class={`sidebar ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
       <div class="sidebar-header">
         <span>Explorer</span>
-        <span class="sidebar-count">{entries.length} files</span>
+        <span class="sidebar-count">{totalFiles} files</span>
       </div>
 
-      <nav class="sidebar-tree">
-        <button type="button" onClick={() => toggleDir("~")} class="sidebar-dir pl-1.5">
-          <span class="text-[10px] text-muted w-3 inline-block">{expanded["~"] ? "▾" : "▸"}</span>
-          <span>~/</span>
-        </button>
-
-        {expanded["~"] && (
-          <>
-            {rootFiles.map((entry) => renderFile(entry, "pl-6"))}
-
-            <div class="mt-1">
-              <button type="button" onClick={() => toggleDir("~/projects")} class="sidebar-dir pl-4">
-                <span class="text-[10px] text-muted w-3 inline-block">
-                  {expanded["~/projects"] ? "▾" : "▸"}
-                </span>
-                <span>projects/</span>
-              </button>
-              {expanded["~/projects"] && projects.map((entry) => renderFile(entry, "pl-9"))}
-            </div>
-
-            <div class="mt-1">
-              <button type="button" onClick={() => toggleDir("~/notes")} class="sidebar-dir pl-4">
-                <span class="text-[10px] text-muted w-3 inline-block">
-                  {expanded["~/notes"] ? "▾" : "▸"}
-                </span>
-                <span>notes/</span>
-              </button>
-              {expanded["~/notes"] && notes.map((entry) => renderFile(entry, "pl-9"))}
-            </div>
-          </>
-        )}
-      </nav>
+      <nav class="sidebar-tree">{renderNode(tree, 0)}</nav>
 
       <div class="h-4 border-t border-hairline hatch-pattern shrink-0" />
 
