@@ -34,13 +34,20 @@ const pathParts = activeFile.path.split("/");
     />
     <ClientRouter />
     <script is:inline>
-      const applyTheme = () => {
-        const saved = localStorage.getItem("ctlinker-theme");
-        if (saved === "light") document.documentElement.classList.remove("dark");
-        else if (saved === "dark") document.documentElement.classList.add("dark");
-      };
-      applyTheme();
-      document.addEventListener("astro:after-swap", applyTheme);
+      (() => {
+        const applyTheme = () => {
+          const saved = localStorage.getItem("ctlinker-theme");
+          if (saved === "light")
+            document.documentElement.classList.remove("dark");
+          else if (saved === "dark")
+            document.documentElement.classList.add("dark");
+        };
+        applyTheme();
+        if (!window.__ctlinkerThemeBound) {
+          window.__ctlinkerThemeBound = true;
+          document.addEventListener("astro:after-swap", applyTheme);
+        }
+      })();
     </script>
   </head>
   <body class="workspace-shell">
@@ -80,7 +87,13 @@ const pathParts = activeFile.path.split("/");
             <span>{activeFile.updated}</span>
             <div class="hidden md:flex items-center gap-1 ml-1">
               {activeFile.tags.map((tag) => (
-                <span class="viewport-tag">#{tag}</span>
+                <button
+                  type="button"
+                  class="viewport-tag cursor-pointer hover:text-accent transition-colors"
+                  onclick={`window.dispatchEvent(new CustomEvent('workspace:set-search', { detail: { query: '#${tag}' } }))`}
+                >
+                  #{tag}
+                </button>
               ))}
             </div>
           </div>

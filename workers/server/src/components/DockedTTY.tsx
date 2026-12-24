@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { navigate } from "astro:transitions/client";
-import type { VfsEntry } from "../lib/fs";
+import { matchesQuery, type VfsEntry } from "../lib/fs";
 
 interface DockedTTYProps {
   entries: VfsEntry[];
@@ -15,7 +15,18 @@ interface LogLine {
   items?: { label: string; cmd: string; isDir?: boolean }[];
 }
 
-const COMMANDS = ["help", "ls", "cd", "cat", "open", "pwd", "grep", "theme", "clear"];
+const COMMANDS = [
+  "help",
+  "ls",
+  "cd",
+  "cat",
+  "open",
+  "pwd",
+  "grep",
+  "search",
+  "theme",
+  "clear",
+];
 
 interface TtyStore {
   open: boolean;
@@ -27,7 +38,11 @@ interface TtyStore {
 
 const DEFAULT_LOGS: LogLine[] = [
   { id: 1, kind: "info", text: "// ctlinker/web v2.0 synced shell ready" },
-  { id: 2, kind: "info", text: "Type help, ls, or click any file in the left tree." },
+  {
+    id: 2,
+    kind: "info",
+    text: "Type help, ls, or click any file in the left tree.",
+  },
 ];
 
 function getTtyStore(): TtyStore | undefined {
@@ -63,12 +78,16 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
 
   useEffect(() => {
     setTtyStore({ open, cwd, history, logs, nextId: nextId.current });
-    window.dispatchEvent(new CustomEvent("workspace:tty-state", { detail: { open } }));
+    window.dispatchEvent(
+      new CustomEvent("workspace:tty-state", { detail: { open } }),
+    );
   }, [open, cwd, history, logs]);
 
   useEffect(() => {
     const onPageLoad = () => {
-      window.dispatchEvent(new CustomEvent("workspace:tty-state", { detail: { open } }));
+      window.dispatchEvent(
+        new CustomEvent("workspace:tty-state", { detail: { open } }),
+      );
     };
     document.addEventListener("astro:page-load", onPageLoad);
     return () => document.removeEventListener("astro:page-load", onPageLoad);
@@ -191,21 +210,22 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
         break;
       }
 
-      case "grep": {
+      case "grep":
+      case "search": {
         if (!arg) {
-          pushLog({ kind: "error", text: "usage: grep <keyword>" });
+          pushLog({ kind: "error", text: `usage: ${cmd} <keyword | #tag>` });
           break;
         }
-        const q = arg.toLowerCase();
-        const matches = entries.filter(
-          (e) => e.path.toLowerCase().includes(q) || e.searchText.toLowerCase().includes(q),
-        );
+        const matches = entries.filter((e) => matchesQuery(e, arg));
         if (!matches.length) {
           pushLog({ kind: "info", text: `no matches for "${arg}"` });
         } else {
           pushLog({
             kind: "grep",
-            items: matches.map((e) => ({ label: e.path, cmd: `cat ${e.path}` })),
+            items: matches.map((e) => ({
+              label: e.path,
+              cmd: `cat ${e.path}`,
+            })),
           });
         }
         break;
@@ -214,8 +234,13 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
       case "theme": {
         const isDark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("ctlinker-theme", isDark ? "dark" : "light");
-        window.dispatchEvent(new CustomEvent("workspace:theme-change", { detail: { isDark } }));
-        pushLog({ kind: "info", text: `theme switched to ${isDark ? "dark" : "light"}` });
+        window.dispatchEvent(
+          new CustomEvent("workspace:theme-change", { detail: { isDark } }),
+        );
+        pushLog({
+          kind: "info",
+          text: `theme switched to ${isDark ? "dark" : "light"}`,
+        });
         break;
       }
 
@@ -224,7 +249,10 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
         break;
 
       default:
-        pushLog({ kind: "error", text: `sh: command not found: ${cmd} (try 'help')` });
+        pushLog({
+          kind: "error",
+          text: `sh: command not found: ${cmd} (try 'help')`,
+        });
     }
   };
 
@@ -271,7 +299,9 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
   };
 
   return (
-    <aside class={`tty-pane ${open ? "translate-x-0" : "translate-x-full lg:hidden"}`}>
+    <aside
+      class={`tty-pane ${open ? "translate-x-0" : "translate-x-full lg:hidden"}`}
+    >
       <div class="tty-header">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 bg-orange-500 inline-block" />
@@ -279,10 +309,18 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
           <span class="text-muted">/bin/portfolio</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button type="button" onClick={() => setLogs([])} class="tty-header-btn">
+          <button
+            type="button"
+            onClick={() => setLogs([])}
+            class="tty-header-btn"
+          >
             CLEAR
           </button>
-          <button type="button" onClick={() => setOpen(false)} class="tty-header-btn">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            class="tty-header-btn"
+          >
             ×
           </button>
         </div>
@@ -329,12 +367,33 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
           }
           if (line.kind === "help") {
             return (
-              <div key={line.id} class="text-secondary space-y-0.5 pl-2 border-l border-hairline">
-                <div><span class="text-primary">ls</span> — list files in current dir</div>
-                <div><span class="text-primary">cd &lt;dir&gt;</span> — change dir (.., ~, projects, notes)</div>
-                <div><span class="text-primary">cat / open &lt;file&gt;</span> — navigate to file</div>
-                <div><span class="text-primary">grep &lt;word&gt;</span> — search across all files</div>
-                <div><span class="text-primary">pwd</span> · <span class="text-primary">theme</span> · <span class="text-primary">clear</span></div>
+              <div
+                key={line.id}
+                class="text-secondary space-y-0.5 pl-2 border-l border-hairline"
+              >
+                <div>
+                  <span class="text-primary">ls</span> — list files in current
+                  dir
+                </div>
+                <div>
+                  <span class="text-primary">cd &lt;dir&gt;</span> — change dir
+                  (.., ~, projects, notes)
+                </div>
+                <div>
+                  <span class="text-primary">cat / open &lt;file&gt;</span> —
+                  navigate to file
+                </div>
+                <div>
+                  <span class="text-primary">
+                    grep / search &lt;word|#tag&gt;
+                  </span>{" "}
+                  — search files or tags
+                </div>
+                <div>
+                  <span class="text-primary">pwd</span> ·{" "}
+                  <span class="text-primary">theme</span> ·{" "}
+                  <span class="text-primary">clear</span>
+                </div>
               </div>
             );
           }
@@ -356,7 +415,10 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
           }
           if (line.kind === "grep") {
             return (
-              <div key={line.id} class="pl-2 border-l border-hairline space-y-0.5">
+              <div
+                key={line.id}
+                class="pl-2 border-l border-hairline space-y-0.5"
+              >
                 {line.items?.map((item) => (
                   <div key={item.cmd}>
                     <button
@@ -382,13 +444,37 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
       <div class="tty-footer">
         <div class="tty-hints">
           <span>HINT:</span>
-          <button type="button" onClick={() => runCommand("ls")} class="tty-hint-btn">ls</button>
+          <button
+            type="button"
+            onClick={() => runCommand("ls")}
+            class="tty-hint-btn"
+          >
+            ls
+          </button>
           <span>·</span>
-          <button type="button" onClick={() => runCommand("cd notes")} class="tty-hint-btn">cd notes</button>
+          <button
+            type="button"
+            onClick={() => runCommand("cd notes")}
+            class="tty-hint-btn"
+          >
+            cd notes
+          </button>
           <span>·</span>
-          <button type="button" onClick={() => runCommand("grep astro")} class="tty-hint-btn">grep astro</button>
+          <button
+            type="button"
+            onClick={() => runCommand("grep astro")}
+            class="tty-hint-btn"
+          >
+            grep astro
+          </button>
           <span>·</span>
-          <button type="button" onClick={() => runCommand("help")} class="tty-hint-btn">help</button>
+          <button
+            type="button"
+            onClick={() => runCommand("help")}
+            class="tty-hint-btn"
+          >
+            help
+          </button>
         </div>
         <form onSubmit={handleSubmit} class="tty-form">
           <div class="tty-prompt-top">

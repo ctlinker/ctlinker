@@ -1,1 +1,0 @@
-{"name":"server","compatibilityDate":"2026-12-17","observability":{"enabled":true,"issues":{"enabled":true},"logs":{"enabled":true},"traces":{"enabled":true,"headSamplingRate":0.05}},"env":{"WORLD":{"type":"text","value":"World"},"SESSION":{"type":"kv"},"IMAGES":{"type":"images"},"ASSETS":{"type":"assets"}}}

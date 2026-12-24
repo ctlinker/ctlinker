@@ -85,6 +85,7 @@ html.dark {
 @import "./components/tty.css";
 @import "./components/content.css";
 @import "./components/code.css";
+@import "./components/table.css";
 
 /* Architectural Utility Classes */
 .bg-canvas { background-color: var(--bg-canvas); }

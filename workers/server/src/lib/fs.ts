@@ -29,6 +29,19 @@ export interface VfsSnapshot {
   tree: VfsNode;
 }
 
+export function matchesQuery(entry: VfsEntry, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+
+  if (q.startsWith("#")) {
+    const tagQuery = q.slice(1);
+    if (!tagQuery) return entry.tags.length > 0;
+    return entry.tags.some((tag) => tag.toLowerCase().includes(tagQuery));
+  }
+
+  return entry.searchText.includes(q);
+}
+
 export function buildVfsDirectories(entries: VfsEntry[]): Record<string, string[]> {
   const dirs = new Map<string, Set<string>>();
   const ensureDir = (dirPath: string) => {

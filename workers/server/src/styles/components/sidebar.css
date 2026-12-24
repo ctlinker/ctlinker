@@ -19,6 +19,39 @@
     color: var(--text-secondary);
   }
 
+  .sidebar-search {
+    @apply px-2 py-2 border-b;
+    border-color: var(--border-hairline);
+  }
+
+  .sidebar-search-box {
+    @apply flex items-center gap-1.5 px-2 py-1 border font-mono text-[11px] transition-colors;
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+  }
+
+  .sidebar-search-box:focus-within {
+    border-color: var(--accent);
+  }
+
+  .sidebar-search-input {
+    @apply flex-1 min-w-0 bg-transparent outline-none text-[11px];
+    color: var(--text-primary);
+  }
+
+  .sidebar-search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .sidebar-search-clear {
+    @apply text-xs leading-none cursor-pointer transition-colors;
+    color: var(--text-muted);
+  }
+
+  .sidebar-search-clear:hover {
+    color: var(--text-primary);
+  }
+
   .sidebar-tree {
     @apply flex-1 overflow-y-auto py-2 px-2 font-mono text-xs space-y-0.5 select-none;
   }

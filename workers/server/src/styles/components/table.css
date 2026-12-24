@@ -1,0 +1,85 @@
+@layer components {
+  .data-table-card {
+    @apply border my-5 overflow-hidden;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-code);
+  }
+
+  .data-table-header {
+    @apply h-8 px-3 border-b flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+    color: var(--text-muted);
+  }
+
+  .data-table-scroll {
+    @apply overflow-x-auto w-full;
+  }
+
+  .doc-prose table,
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .doc-prose .data-table-card table {
+    margin: 0;
+  }
+
+  .doc-prose thead,
+  .data-table thead {
+    background-color: var(--bg-panel);
+  }
+
+  .doc-prose th,
+  .data-table th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border-hairline);
+    white-space: nowrap;
+  }
+
+  .doc-prose th + th,
+  .data-table th + th,
+  .doc-prose td + td,
+  .data-table td + td {
+    border-left: 1px solid var(--border-hairline);
+  }
+
+  .doc-prose td,
+  .data-table td {
+    padding: 0.65rem 0.85rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-hairline);
+    vertical-align: top;
+  }
+
+  .doc-prose tbody tr:last-child td,
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .doc-prose tbody tr:nth-child(even),
+  .data-table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--bg-panel) 45%, transparent);
+  }
+
+  .doc-prose tbody tr:hover,
+  .data-table tbody tr:hover {
+    background-color: var(--accent-soft);
+  }
+
+  .doc-prose td code,
+  .data-table td code {
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
