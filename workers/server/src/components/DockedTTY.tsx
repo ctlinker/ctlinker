@@ -24,6 +24,7 @@ const COMMANDS = [
   "pwd",
   "grep",
   "search",
+  "graph",
   "theme",
   "clear",
 ];
@@ -230,6 +231,11 @@ export function DockedTTY({ entries, directories }: DockedTTYProps) {
         }
         break;
       }
+
+      case "graph":
+        pushLog({ kind: "ok", text: "→ opened /graph" });
+        navigate("/graph");
+        break;
 
       case "theme": {
         const isDark = document.documentElement.classList.toggle("dark");

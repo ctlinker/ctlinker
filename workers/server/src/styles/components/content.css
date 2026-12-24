@@ -58,6 +58,53 @@
     @apply bg-orange-500 border-orange-400;
   }
 
+  .fastfetch-panel {
+    @apply p-6 font-mono text-xs flex flex-col justify-between gap-4;
+    background-color: var(--bg-canvas);
+  }
+
+  .fastfetch-body {
+    @apply flex flex-col sm:flex-row items-start sm:items-center gap-5;
+  }
+
+  .fastfetch-logo {
+    @apply m-0 leading-[1.05] text-[13px] font-bold select-none shrink-0;
+    color: var(--accent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .fastfetch-spec {
+    @apply flex-1 min-w-0 w-full;
+  }
+
+  .fastfetch-head {
+    @apply flex items-center justify-between pb-2 mb-2.5 border-b;
+    border-color: var(--border-hairline);
+  }
+
+  .fastfetch-row {
+    @apply grid grid-cols-12 gap-2 leading-relaxed;
+  }
+
+  .fastfetch-key {
+    @apply col-span-3 font-semibold;
+    color: var(--accent);
+  }
+
+  .fastfetch-val {
+    @apply col-span-9 truncate;
+    color: var(--text-primary);
+  }
+
+  .fastfetch-palette {
+    @apply flex items-center gap-1.5 pt-2;
+  }
+
+  .fastfetch-swatch {
+    @apply w-5 h-2.5 inline-block border;
+    border-color: var(--border-hairline);
+  }
+
   .doc-prose h1 {
     font-size: 1.5rem;
     font-weight: 700;

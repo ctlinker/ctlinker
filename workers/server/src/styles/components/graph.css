@@ -1,0 +1,60 @@
+@layer components {
+  .graph-shell {
+    @apply flex flex-col h-full min-h-[520px];
+  }
+
+  .graph-toolbar {
+    @apply px-4 sm:px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 font-mono text-[11px];
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+  }
+
+  .graph-modes {
+    @apply flex items-center border;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-canvas);
+  }
+
+  .graph-mode-btn {
+    @apply px-2.5 py-1 text-[10px] uppercase tracking-wider cursor-pointer transition-colors;
+    color: var(--text-muted);
+  }
+
+  .graph-mode-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .graph-mode-btn[data-active="true"] {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    @apply font-semibold;
+  }
+
+  .graph-canvas-wrap {
+    @apply relative flex-1 min-h-[380px] overflow-hidden;
+    background-image:
+      linear-gradient(var(--border-hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-hairline) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: -1px -1px;
+  }
+
+  .graph-svg {
+    @apply w-full h-full block select-none;
+  }
+
+  .graph-node {
+    cursor: grab;
+  }
+
+  .graph-node:active {
+    cursor: grabbing;
+  }
+
+  .graph-inspector {
+    @apply px-4 sm:px-6 py-3 border-t font-mono text-[11px] flex flex-wrap items-center justify-between gap-2;
+    border-color: var(--border-hairline);
+    background-color: var(--bg-panel);
+    color: var(--text-secondary);
+  }
+}

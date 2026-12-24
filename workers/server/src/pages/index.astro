@@ -29,36 +29,61 @@ const featured = entries.filter((e) => e.path !== "~/README.md");
         </div>
       </div>
 
-      <div class="md:col-span-7 p-6 font-mono text-xs bg-canvas">
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
+      <div class="md:col-span-7 fastfetch-panel">
+        <div class="fastfetch-head">
           <span class="text-accent font-semibold">ctlinker@portfolio</span>
-          <span class="text-muted text-[11px]">$ fastfetch --minimal</span>
+          <span class="text-muted text-[11px]">$ fastfetch</span>
         </div>
-        <div class="space-y-2">
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">OS</span>
-            <span class="col-span-9 text-primary">ctlinker/web v2.0 (Architectural)</span>
+
+        <div class="fastfetch-body">
+          <pre class="fastfetch-logo" aria-hidden="true">{`   ██████╗
+  ██╔════╝
+  ██║     
+  ██║     
+  ╚██████╗
+   ╚═════╝`}</pre>
+
+          <div class="fastfetch-spec space-y-1">
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">OS</span>
+              <span class="fastfetch-val">ctlinker/web v2.0</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Shell</span>
+              <span class="fastfetch-val text-secondary">/bin/portfolio (TTY)</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Lang</span>
+              <span class="fastfetch-val">Go · TS · C · Rust · Zig</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Stack</span>
+              <span class="fastfetch-val">Astro v7 · Preact · CF</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Font</span>
+              <span class="fastfetch-val text-secondary">IBM Plex Mono</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Notes</span>
+              <span class="fastfetch-val">{featured.length} published</span>
+            </div>
+            <div class="fastfetch-row">
+              <span class="fastfetch-key">Work</span>
+              <span class="fastfetch-val text-emerald-500">Open to missions</span>
+            </div>
           </div>
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">Shell</span>
-            <span class="col-span-9 text-accent">/bin/portfolio (synced TTY)</span>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">Lang</span>
-            <span class="col-span-9 text-primary">Go · TypeScript · C · Rust · Zig</span>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">Stack</span>
-            <span class="col-span-9 text-primary">Astro v7 · Preact · Cloudflare · Tailwind v4</span>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">Font</span>
-            <span class="col-span-9 text-secondary">IBM Plex Mono</span>
-          </div>
-          <div class="grid grid-cols-12 gap-2">
-            <span class="col-span-3 text-muted">Work</span>
-            <span class="col-span-9 text-emerald-500">Open to missions</span>
-          </div>
+        </div>
+
+        <div class="fastfetch-palette" aria-hidden="true">
+          <span class="fastfetch-swatch bg-slate-900"></span>
+          <span class="fastfetch-swatch bg-orange-500"></span>
+          <span class="fastfetch-swatch bg-emerald-500"></span>
+          <span class="fastfetch-swatch bg-sky-400"></span>
+          <span class="fastfetch-swatch bg-indigo-400"></span>
+          <span class="fastfetch-swatch bg-purple-400"></span>
+          <span class="fastfetch-swatch bg-slate-400"></span>
+          <span class="fastfetch-swatch bg-slate-100"></span>
         </div>
       </div>
     </div>

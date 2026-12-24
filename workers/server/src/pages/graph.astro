@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { NoteGraph } from "../components/NoteGraph";
+import { getVfs } from "../lib/vfs-server";
+import { buildNoteGraph } from "../lib/graph";
+
+const { entries } = getVfs();
+const graphData = buildNoteGraph(entries, 0.05);
+---
+
+<Layout activePath="~/README.md" title="Note Graph — ctlinker://portfolio">
+  <NoteGraph client:load data={graphData} />
+</Layout>

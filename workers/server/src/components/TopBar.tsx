@@ -69,6 +69,20 @@ export function TopBar() {
       <div class="flex items-center gap-1.5 sm:gap-2 font-mono text-[11px]">
         <div class="topbar-clock">{clock}</div>
 
+        <a
+          href="/graph"
+          title="Open Note Graph"
+          class="topbar-btn px-2 gap-1.5 text-[11px]"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="6" cy="18" r="2.5" />
+            <circle cx="18" cy="6" r="2.5" />
+            <circle cx="18" cy="18" r="2.5" />
+            <path d="M8.2 16.2 15.8 7.8M8.5 18h7" />
+          </svg>
+          <span class="hidden sm:inline">Graph</span>
+        </a>
+
         <button
           type="button"
           onClick={handleToggleTheme}

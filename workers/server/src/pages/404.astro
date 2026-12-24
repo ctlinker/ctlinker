@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getVfs } from "../lib/vfs-server";
+
+const { entries } = getVfs();
+const notes = entries.filter((e) => e.path !== "~/README.md").slice(0, 4);
+---
+
+<Layout activePath="~/README.md" title="404 Not Found — ctlinker://portfolio">
+  <div class="max-w-4xl mx-auto p-6 sm:p-10">
+    <div class="border border-hairline bg-panel/60">
+      <div class="px-4 py-2 border-b border-hairline flex items-center justify-between font-mono text-[11px]">
+        <span class="text-accent font-semibold">// ERROR_404</span>
+        <span class="text-muted">ENOENT</span>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col gap-6">
+        <pre
+          class="font-mono text-sm sm:text-base leading-[1.05] font-bold text-accent select-none m-0"
+          style="text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 28%, transparent);"
+          aria-hidden="true"
+        >{`██╗  ██╗ ██████╗ ██╗  ██╗
+██║  ██║██╔═████╗██║  ██║
+███████║██║██╔██║███████║
+╚════██║████╔╝██║╚════██║
+     ██║╚██████╔╝     ██║
+     ╚═╝ ╚═════╝      ╚═╝`}</pre>
+
+        <div class="font-mono text-xs space-y-1.5 border-l-2 border-orange-500 pl-4">
+          <div class="text-primary font-semibold">sh: cat: No such file or directory</div>
+          <div class="text-secondary">
+            The path you requested doesn't exist in <span class="text-primary">~/</span> — it may have been moved from <span class="text-muted">draft/</span> or renamed.
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <a
+            href="/"
+            class="px-3 py-1.5 border border-orange-500/50 bg-accent-soft text-accent hover:bg-orange-500 hover:text-zinc-950 font-semibold transition-colors"
+          >
+            $ cd ~
+          </a>
+          <button
+            type="button"
+            onclick="window.dispatchEvent(new CustomEvent('workspace:toggle-tty'))"
+            class="px-3 py-1.5 border border-hairline bg-canvas text-secondary hover:text-primary hover:bg-elevated transition-colors cursor-pointer"
+          >
+            Open TTY
+          </button>
+        </div>
+      </div>
+
+      {notes.length > 0 && (
+        <>
+          <div class="h-4 border-t border-b border-hairline hatch-pattern" />
+          <div class="p-6">
+            <div class="font-mono text-[11px] text-muted uppercase tracking-widest mb-3">
+              // Available Paths
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline">
+              {notes.map((item) => (
+                <a
+                  href={item.href}
+                  class="p-3.5 border-r border-b border-hairline hover:bg-canvas transition-colors group font-mono text-xs"
+                >
+                  <div class="text-primary font-semibold group-hover:text-accent transition-colors truncate">
+                    {item.path}
+                  </div>
+                  <div class="text-[11px] text-muted truncate mt-0.5">{item.title}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+</Layout>
